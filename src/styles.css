@@ -1,0 +1,138 @@
+:root {
+  --color-primario:   #1E3A8A;
+  --color-secundario: #2563EB;
+  --color-acento:     #F59E0B;
+  --color-fondo:      #F8FAFC;
+  --color-texto:      #1F2937;
+  --color-borde:      #E2E8F0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #F1F5F9 !important;
+  color: #1F2937;
+}
+
+/* ── Botón principal ── */
+.btn-primary-ts {
+  background: linear-gradient(to right, var(--color-primario), var(--color-secundario));
+  color: white !important;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.btn-primary-ts:hover { opacity: 0.9; }
+
+/* ── Badge oferta ── */
+.badge-oferta {
+  background: var(--color-acento);
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+
+/* ── Tarjeta producto ── */
+.tarjeta-producto {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta-producto:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+}
+
+.tarjeta-producto img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  margin-bottom: 12px;
+  background: #F8FAFC;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+/* ── Tema oscuro ── */
+body.dark-theme {
+  background-color: #0F172A !important;
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .tarjeta-producto {
+  background: #1E293B !important;
+  border-color: #334155 !important;
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .bg-white {
+  background-color: #1E293B !important;
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .card {
+  background-color: #1E293B !important;
+  border-color: #334155 !important;
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .table {
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .text-muted {
+  color: #94A3B8 !important;
+}
+
+body.dark-theme .text-dark {
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .border-end {
+  border-color: #334155 !important;
+}
+
+body.dark-theme .form-control,
+body.dark-theme .form-select,
+body.dark-theme .form-check-label {
+  background-color: #1E293B !important;
+  color: #F8FAFC !important;
+  border-color: #334155 !important;
+}
+
+body.dark-theme .form-range {
+  background: transparent;
+}
+
+body.dark-theme aside {
+  background-color: #1E293B !important;
+  border-color: #334155 !important;
+}
+
+body.dark-theme .navbar {
+  background: #0F172A !important;
+}
+
+/* Forzar fondo gris para que las tarjetas blancas sean visibles */
+.row.g-4 > div > .tarjeta-producto,
+.row.g-3 > div > .tarjeta-producto {
+  box-shadow: 0 2px 12px rgba(0,0,0,0.12) !important;
+  border: 1px solid #CBD5E1 !important;
+}
+
+/* Navbar carrito siempre visible */
+.navbar .nav-link {
+  color: white !important;
+  opacity: 1 !important;
+}

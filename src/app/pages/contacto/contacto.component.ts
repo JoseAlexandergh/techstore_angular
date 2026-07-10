@@ -1,13 +1,24 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-contacto',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
   template: `
-    <div class="container py-5" style="max-width:700px;">
+    <!-- Navegación rápida -->
+    <div class="container pt-4">
+      <div class="d-flex gap-2 mb-4 flex-wrap">
+        <a routerLink="/" class="btn btn-outline-secondary btn-sm">🏠 Inicio</a>
+        <a routerLink="/productos" class="btn btn-outline-primary btn-sm">🛍️ Catálogo</a>
+        <a routerLink="/carrito" class="btn btn-sm btn-primary-ts">🛒 Mi Carrito</a>
+        <a routerLink="/checkout" class="btn btn-outline-warning btn-sm">💳 Checkout</a>
+      </div>
+    </div>
+
+    <div class="container py-3" style="max-width:700px;">
       <h2 class="fw-bold mb-2" style="color:var(--color-primario);">📬 Contacto</h2>
       <p class="text-muted mb-4">Completa el formulario y te responderemos pronto.</p>
 
@@ -89,20 +100,20 @@ import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angula
   `
 })
 export class ContactoComponent implements OnInit {
-  form!:    FormGroup;
-  enviado   = false;
-  ticketId  = '';
+  form!:   FormGroup;
+  enviado  = false;
+  ticketId = '';
 
   constructor(private fb: FormBuilder) {}
 
   ngOnInit(): void {
     this.form = this.fb.group({
-      nombre:     ['', [Validators.required, Validators.minLength(2)]],
-      email:      ['', [Validators.required, Validators.email]],
-      telefono:   ['', Validators.pattern(/^\d{3}-\d{3}-\d{4}$/)],
-      motivo:     ['', Validators.required],
-      mensaje:    ['', [Validators.required, Validators.minLength(10)]],
-      presupuesto:[1000]
+      nombre:      ['', [Validators.required, Validators.minLength(2)]],
+      email:       ['', [Validators.required, Validators.email]],
+      telefono:    ['', Validators.pattern(/^\d{3}-\d{3}-\d{4}$/)],
+      motivo:      ['', Validators.required],
+      mensaje:     ['', [Validators.required, Validators.minLength(10)]],
+      presupuesto: [1000]
     });
   }
 
@@ -112,6 +123,9 @@ export class ContactoComponent implements OnInit {
     if (this.form.invalid) return;
     this.ticketId = 'TCK-' + Math.floor(10000 + Math.random() * 90000);
     this.enviado  = true;
-    setTimeout(() => { this.form.reset({ presupuesto: 1000 }); this.enviado = false; }, 4000);
+    setTimeout(() => {
+      this.form.reset({ presupuesto: 1000 });
+      this.enviado = false;
+    }, 4000);
   }
 }

@@ -10,7 +10,8 @@ export const routes: Routes = [
   {
     path: 'productos',
     loadComponent: () =>
-      import('./pages/productos/productos.component').then(m => m.ProductosComponent)
+      import('./pages/productos/productos.component')
+        .then(m => m.ProductosComponent)
   },
   {
     path: 'producto/:id',
@@ -26,13 +27,21 @@ export const routes: Routes = [
   {
     path: 'checkout',
     loadComponent: () =>
-      import('./pages/checkout/checkout.component').then(m => m.CheckoutComponent),
+      import('./pages/checkout/checkout.component')
+        .then(m => m.CheckoutComponent),
     canActivate: [authGuard]
   },
   {
     path: 'contacto',
     loadComponent: () =>
-      import('./pages/contacto/contacto.component').then(m => m.ContactoComponent)
+      import('./pages/contacto/contacto.component')
+        .then(m => m.ContactoComponent)
+  },
+  {
+    path: 'historial',
+    loadComponent: () =>
+      import('./pages/historial/historial.component')
+        .then(m => m.HistorialComponent)
   },
   {
     path: 'admin',
@@ -41,14 +50,9 @@ export const routes: Routes = [
     canActivate: [authGuard]
   },
   {
-    path: 'historial',
-    loadComponent: () =>
-      import('./pages/historial/historial.component').then(m => m.HistorialComponent),
-    canActivate: [authGuard]
-  },
-  {
     path: '**',
     loadComponent: () =>
-      import('./pages/not-found/not-found.component').then(m => m.NotFoundComponent)
+      import('./pages/not-found/not-found.component')
+        .then(m => m.NotFoundComponent)
   }
 ];
